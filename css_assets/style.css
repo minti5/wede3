@@ -1,0 +1,339 @@
+/* ==========================================================
+   GLOBAL RESET
+   ========================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================
+   BODY SETUP
+   ========================================================== */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    background: url("../_images/ChatGPT Image Aug 12, 2025, 10_10_09 AM.png") 
+                no-repeat center center fixed;
+    background-size: cover; /* Ensures background covers all screens */
+    color: #222;
+    position: relative;
+}
+
+/* --- Adds a white overlay over background for readability --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.6); 
+    z-index: -1; /* Keeps it behind page content */
+}
+
+/* ==========================================================
+   HEADER SECTION
+   ========================================================== */
+header {
+    background: linear-gradient(to right, rgb(146, 207, 231), rgb(63, 0, 236));
+    padding: 15px 40px 25px; /* added extra bottom padding for dropdown visibility */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* logo left, menu right */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header div {
+    display: flex;
+    align-items: center;
+}
+
+header img {
+    margin-right: 15px;
+    max-width: 80px;
+    height: auto;
+}
+
+header h1 {
+    font-size: 26px;
+    color: navy;
+}
+
+/* ==========================================================
+   NAVIGATION DROPDOWN MENU (POSITION FIXED)
+   ========================================================== */
+.nav-dropdown {
+    position: relative;
+    margin-top: 10px; /* Moves button slightly down from header top */
+}
+
+/* --- Navigation button --- */
+.nav-button {
+    background: navy;
+    color: white;
+    padding: 12px 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.nav-button:hover {
+    background: gold;
+    color: navy;
+}
+
+/* ==========================================================
+   DROPDOWN CONTENT
+   ========================================================== */
+.nav-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%; /* ensures dropdown appears fully below button */
+    background: white;
+    min-width: 200px;
+    border-radius: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    margin-top: 5px; /* small gap between button and dropdown */
+    z-index: 20; /* ensures it appears above everything */
+}
+
+.nav-content a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: navy;
+}
+
+.nav-content a:hover {
+    background: deepskyblue;
+    color: white;
+}
+
+/* --- Show dropdown on hover (desktop) --- */
+.nav-dropdown:hover .nav-content {
+    display: block;
+}
+
+/* ==========================================================
+   MAIN SECTION
+   ========================================================== */
+main {
+    padding: 40px;
+    background: rgba(255,255,255,0.9);
+    margin: 30px auto;
+    border-radius: 12px;
+    width: 85%;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+main h2 {
+    color: navy;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================
+   SERVICE GRID LAYOUT
+   ========================================================== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card h3 {
+    color: navy;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: #444;
+}
+
+/* ==========================================================
+   FORMS SECTION
+   ========================================================== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 10px;
+    width: 70%;
+    margin: 20px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+form label {
+    font-weight: bold;
+}
+
+form input, form select, form textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+form textarea {
+    min-height: 120px;
+}
+
+/* --- Submit Button Styling --- */
+form input[type="submit"], button {
+    background: deepskyblue;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+form input[type="submit"]:hover {
+    background: navy;
+}
+
+/* ==========================================================
+   FOOTER SECTION
+   ========================================================== */
+footer {
+    background: navy;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+footer h3 {
+    color: gold;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: lightblue;
+    margin: 0 12px;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================
+   IMAGE RESPONSIVENESS FIX
+   ========================================================== */
+img {
+    max-width: 100%; /* Keeps images within container width */
+    height: auto;    /* Prevents distortion */
+}
+
+/* ==========================================================
+   TYPOGRAPHY ADJUSTMENTS
+   ========================================================== */
+html {
+    font-size: 16px; /* Base size for desktops */
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 14px; /* Slightly smaller text on small screens */
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN MEDIA QUERIES
+   ========================================================== */
+
+/* === Tablets and smaller screens (≤ 1024px) === */
+@media (max-width: 1024px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    main {
+        width: 90%;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr); /* Two columns */
+    }
+
+    form {
+        width: 80%;
+    }
+}
+
+/* === Mobile devices (≤ 768px) === */
+@media (max-width: 768px) {
+    /* --- Stack header vertically --- */
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 20px;
+        text-align: left;
+    }
+
+    /* --- Make nav button full width --- */
+    .nav-button {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    /* --- Dropdown navigation for mobile --- */
+    .nav-content {
+        position: static;
+        display: none;
+        width: 100%;
+    }
+
+    /* --- Show dropdown when active --- */
+    .nav-dropdown.active .nav-content {
+        display: block;
+    }
+
+    /* --- Resize main and form --- */
+    main {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr; /* Single column */
+    }
+
+    form {
+        width: 90%;
+    }
+
+    footer {
+        font-size: 14px;
+        padding: 20px;
+    }
+}
